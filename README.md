@@ -1,29 +1,29 @@
-# Clasificación de la localización celular de proteínas
+# Protein Localization Classification
 
-Red neuronal en PyTorch que predice en qué parte de la célula se encuentra una proteína, a partir de 8 medidas de su secuencia.
+A PyTorch neural network that predicts where in the cell a protein is located, based on 8 measurements derived from its sequence.
 
-## Resultado
+## Result
 
-**62.6 % de exactitud** en datos de prueba, con 10 clases posibles.
+**62.6% accuracy** on the test data, with 10 possible classes.
 
-## Datos
+## Data
 
-[Yeast, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/110/yeast): 1,484 proteínas, 8 variables numéricas y sin valores faltantes. El cuaderno los descarga automáticamente.
+[Yeast, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/110/yeast): 1,484 proteins, 8 numerical features and no missing values. The notebook downloads the data automatically.
 
-## Método
+## Method
 
-- **Partición:** 70 % entrenamiento y 30 % prueba, conservando la proporción de cada clase.
-- **Red:** 8 entradas, capas ocultas de 64, 32 y 16 neuronas con ReLU, y 10 salidas.
-- **Entrenamiento:** 1,000 épocas con SGD (tasa de aprendizaje 0.15, momentum 0.9) y entropía cruzada.
-- **Reproducibilidad:** semillas fijas.
+- **Split:** 70% training and 30% testing, keeping the proportion of each class.
+- **Network:** 8 inputs, hidden layers of 64, 32 and 16 neurons with ReLU, and 10 outputs.
+- **Training:** 1,000 epochs with SGD (learning rate 0.15, momentum 0.9) and cross-entropy loss.
+- **Reproducibility:** fixed random seeds.
 
-## Limitaciones y siguientes pasos
+## Limitations and next steps
 
-- Las clases están desbalanceadas, así que la exactitud no basta: falta medir F1 por clase y la matriz de confusión.
-- Falta comparar la red con un modelo sencillo, como regresión logística.
-- El resultado viene de una sola partición; falta validación cruzada.
+- The classes are imbalanced, so accuracy alone is not enough: per-class F1 and a confusion matrix are still needed.
+- The network has not been compared with a simpler model, such as logistic regression.
+- The result comes from a single split; cross-validation is still needed.
 
-## Cómo ejecutarlo
+## Usage
 
 ```bash
 pip install torch pandas numpy scikit-learn ucimlrepo notebook
